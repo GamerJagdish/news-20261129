@@ -1,31 +1,49 @@
-// Renders page/front.html to entry.png at 1024 x 1024 with headless Edge or Chromium, plus out/preview-300.png,
-// the page shrunk to 300 px (the size the judge is asked to read it at). Run: node page/render.mjs
-import { execFileSync } from 'node:child_process';
+// Turns page/front.html into the 1024x1024 entry.png with a headless Chromium-family browser (Edge on this
+// machine), then makes out/preview-300.png, the same picture squeezed to 300px, which is roughly how small the
+// judge looks at it. Usage: node page/render.mjs   (set BROWSER=/path/to/chrome to pick a browser)
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const browser = [
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const candidates = [
   process.env.BROWSER,
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
   '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
   '/usr/bin/google-chrome',
-].find((p) => p && existsSync(p));
-if (!browser) throw new Error('no headless Chromium or Edge found; set BROWSER');
-
-function shoot(url, size, file) {
-  // Pin the device scale factor, or Windows display scaling shrinks the captured frame.
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    `--window-size=${size},${size}`, '--virtual-time-budget=3000', `--screenshot=${file}`, url,
-  ], { stdio: 'ignore' });
-  console.log(`${file}: ${statSync(file).size} bytes`);
+];
+const browser = candidates.find((path) => path && existsSync(path));
+if (!browser) {
+  console.error('No Edge or Chromium found. Set BROWSER to a Chromium-based browser.');
+  process.exit(1);
 }
 
-mkdirSync(join(root, 'out'), { recursive: true });
-shoot(pathToFileURL(join(root, 'page', 'front.html')).href, 1024, join(root, 'entry.png'));
-const small = join(root, 'out', 'small.html');
-writeFileSync(small, `<!doctype html><style>html,body{margin:0;width:300px;height:300px;overflow:hidden}img{display:block;width:300px;height:300px}</style><img src="../entry.png">`);
-shoot(pathToFileURL(small).href, 300, join(root, 'out', 'preview-300.png'));
+// Capture one square screenshot. The scale factor is forced to 1 so Windows display scaling
+// cannot shrink the frame, and virtual time lets the page's script finish laying out.
+function capture(pageUrl, side, target) {
+  const args = [
+    '--headless=new',
+    '--disable-gpu',
+    '--hide-scrollbars',
+    '--force-device-scale-factor=1',
+    `--window-size=${side},${side}`,
+    '--virtual-time-budget=3000',
+    `--screenshot=${target}`,
+    pageUrl,
+  ];
+  const run = spawnSync(browser, args, { stdio: 'ignore' });
+  if (run.status !== 0 || !existsSync(target)) throw new Error(`screenshot of ${pageUrl} failed`);
+  console.log(`${target}: ${statSync(target).size} bytes`);
+}
+
+const outDir = resolve(repo, 'out');
+mkdirSync(outDir, { recursive: true });
+capture(pathToFileURL(resolve(repo, 'page/front.html')).href, 1024, resolve(repo, 'entry.png'));
+
+const thumbPage = resolve(outDir, 'thumb.html');
+writeFileSync(thumbPage, '<!doctype html><body style="margin:0;overflow:hidden"><img src="../entry.png" style="display:block;width:300px;height:300px"></body>');
+capture(pathToFileURL(thumbPage).href, 300, resolve(outDir, 'preview-300.png'));
