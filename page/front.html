@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>World Dispatch · Sunday 29 November 2026</title>
+<title>The World in One Day · Sunday 29 November 2026</title>
 <style>
   :root {
     --paper: #f6f0e4; --card: #fffcf6; --ink: #13202f; --muted: #344052; --rule: #d6c8ae; --navy: #17324a; --red: #b0262d;
@@ -13,14 +13,20 @@
   body { font-family: Bahnschrift, 'Segoe UI', Arial, sans-serif; color: var(--ink); position: relative; }
   .abs { position: absolute; }
 
-  #mast { left: 0; top: 0; width: 1024px; height: 84px; border-top: 5px solid var(--navy); }
-  #logo { left: 16px; top: 14px; width: 112px; font-family: Georgia, serif; font-weight: 700; font-size: 23px; line-height: 25px; color: var(--navy); }
-  #logo:after { content: ''; position: absolute; left: 122px; top: 2px; width: 1px; height: 52px; background: var(--rule); }
-  #date { left: 140px; top: 4px; width: 870px; text-align: center; font-family: Georgia, serif; font-weight: 700; font-size: 64px; line-height: 76px; letter-spacing: -1px; color: var(--navy); white-space: nowrap; }
-  #topbar { left: 0; top: 84px; width: 1024px; height: 30px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-around; font-size: 20px; font-weight: 600; white-space: nowrap; }
-  #topbar span:before { content: '•'; color: #f2c46b; margin-right: 9px; }
+  #strip { left: 0; top: 0; width: 1024px; height: 22px; background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .6px; white-space: nowrap; }
+  #strip b { color: #f2c46b; }
+  #date { left: 0; top: 22px; width: 1024px; text-align: center; font-family: Georgia, serif; font-weight: 700; font-size: 64px; line-height: 70px; letter-spacing: -1px; color: var(--navy); white-space: nowrap; }
+  #sub { left: 0; top: 92px; width: 1024px; text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 19.5px; line-height: 24px; color: var(--red); white-space: nowrap; }
+  #nums { left: 16px; top: 120px; width: 992px; height: 58px; display: flex; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--rule); }
+  #nums div { flex: 1; padding: 3px 10px 0; border-right: 1px solid var(--rule); }
+  #nums div:last-child { border-right: 0; }
+  #nums b { display: block; font-family: Georgia, serif; font-size: 28px; line-height: 30px; color: var(--red); letter-spacing: -.6px; white-space: nowrap; }
+  #nums span { display: block; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 14px; line-height: 17px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  #utc { left: 16px; top: 182px; width: 992px; height: 24px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 14.5px; white-space: nowrap; }
+  #utc b { color: #f2c46b; margin-right: 5px; }
+  #utc em { font-style: normal; font-weight: 700; letter-spacing: .6px; color: #f2c46b; }
 
-  .lead { top: 120px; width: 324px; height: 214px; }
+  .lead { top: 212px; width: 324px; height: 238px; }
   .art { position: absolute; left: 0; top: 0; overflow: hidden; border: 1.5px solid var(--navy); background: #ddd; }
   .art svg { display: block; }
   .lab { position: absolute; background: #b0262d; color: #fff; font-weight: 700; letter-spacing: .4px; white-space: nowrap; box-shadow: 0 1px 0 rgba(0,0,0,.25); }
@@ -30,66 +36,62 @@
   .num { position: absolute; left: 7px; top: 7px; background: #fffcf6; color: var(--navy); border: 1.5px solid var(--navy); font-size: 14px; font-weight: 700; padding: 1px 5px; line-height: 16px; }
   .meta { position: absolute; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; letter-spacing: .4px; color: var(--red); text-transform: uppercase; white-space: nowrap; }
   .tag { color: #fff; font-size: 11.5px; padding: 1px 5px; letter-spacing: .5px; line-height: 14px; }
-  .t-OFFICIAL { background: #2f6b46; } .t-CLAIM { background: #a3342a; } .t-CLOSE { background: #4a5a70; } .t-REPORT { background: #3c5e94; } .t-LIVE { background: #b0262d; } .t-RESULT { background: #2f6b46; }
+  .t-OFFICIAL { background: #2f6b46; } .t-CLAIM { background: #8a3fa0; } .t-CONFIRMED { background: #2c5e9e; } .t-REPORTED { background: #b8731a; }
   .lead .art { width: 324px; height: 116px; }
   .lead .meta { left: 0; top: 120px; width: 324px; }
-  .lead h2 { position: absolute; left: 0; top: 136px; width: 324px; font-family: Georgia, serif; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.8px; white-space: nowrap; }
-  .lead p { position: absolute; left: 0; top: 172px; width: 324px; font-size: 15.5px; line-height: 19px; color: var(--muted); }
+  .lead h2 { position: absolute; left: 0; top: 137px; width: 324px; font-family: Georgia, serif; font-size: 22px; line-height: 24.5px; font-weight: 700; letter-spacing: -.4px; }
+  .lead p { position: absolute; left: 0; top: 188px; width: 324px; font-size: 14.5px; line-height: 16.5px; color: var(--muted); }
+  .src { position: absolute; font-size: 12px; line-height: 14px; color: #6b6458; white-space: nowrap; overflow: hidden; }
+  .lead .src { left: 0; top: 223px; width: 324px; }
 
-  .card { width: 324px; height: 80px; }
+  .card { width: 324px; height: 90px; }
   .card .art { width: 112px; height: 78px; }
   .card .num { left: 4px; top: 4px; font-size: 11.5px; line-height: 13px; padding: 0 4px; }
-  .card .meta { left: 120px; top: -1px; width: 204px; font-size: 12.5px; }
-  .card h3 { position: absolute; left: 120px; top: 14px; width: 210px; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-weight: 700; font-size: 24px; line-height: 28px; white-space: nowrap; letter-spacing: -.2px; }
-  .card p { position: absolute; left: 120px; top: 43px; width: 206px; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 15px; line-height: 17px; color: var(--muted); }
+  .card .meta { left: 120px; top: -1px; width: 204px; font-size: 12px; }
+  .card h3 { position: absolute; left: 120px; top: 14px; width: 206px; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-weight: 700; font-size: 17.5px; line-height: 19px; letter-spacing: -.1px; }
+  .card p { position: absolute; left: 120px; top: 53px; width: 206px; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 14px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  .card .src { left: 120px; top: 70px; width: 206px; }
   .hr { position: absolute; left: 16px; width: 992px; height: 1px; background: var(--rule); }
 
-  #stats { left: 0; top: 592px; width: 1024px; height: 58px; background: #16344c; display: flex; align-items: center; color: #fff; }
-  #stats div { flex: 1; display: flex; align-items: center; padding: 0 10px 0 16px; border-right: 1px solid #3d5a73; height: 40px; }
-  #stats div:last-child { border-right: 0; }
-  #stats b { font-family: Georgia, serif; font-size: 31px; color: #f2c46b; margin-right: 10px; white-space: nowrap; letter-spacing: -.8px; }
-  #stats span { font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 15px; line-height: 17px; color: #e7edf3; white-space: nowrap; }
-
-  #alsohead { left: 16px; top: 656px; width: 992px; height: 32px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--navy); }
-  #alsohead h4 { font-family: Georgia, serif; font-size: 29px; line-height: 32px; font-weight: 700; color: var(--navy); }
-  #alsohead span { font-size: 14px; font-weight: 700; color: var(--red); letter-spacing: .6px; padding-bottom: 4px; }
-  #chips { left: 16px; top: 692px; width: 992px; height: 19px; display: flex; gap: 3px; }
-  #chips span { flex: auto; color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .4px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
-  .col { top: 716px; width: 324px; }
-  .d { height: 20px; display: flex; align-items: center; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 16.5px; line-height: 20px; white-space: nowrap; overflow: hidden; font-weight: 600; letter-spacing: -.1px; }
+  #alsohead { left: 16px; top: 738px; width: 992px; height: 24px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--navy); }
+  #alsohead h4 { font-family: Georgia, serif; font-size: 19px; line-height: 22px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .3px; }
+  #alsohead span { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .5px; padding-bottom: 3px; }
+  #chips { left: 16px; top: 765px; width: 992px; height: 16px; display: flex; gap: 3px; }
+  #chips span { flex: auto; color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .4px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .col { top: 784px; width: 324px; }
+  .d { height: 18.5px; display: flex; align-items: center; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 14.5px; line-height: 18.5px; white-space: nowrap; overflow: hidden; letter-spacing: -.1px; }
   .d:nth-child(odd) { background: #efe7d6; }
-  .d i { font-style: normal; width: 24px; flex: none; color: #fff; font-size: 12.5px; font-weight: 700; text-align: center; margin-right: 6px; height: 20px; line-height: 20px; }
+  .d i { font-style: normal; width: 22px; flex: none; color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; margin-right: 5px; height: 18.5px; line-height: 18.5px; }
   .d b { font-weight: 700; margin-right: 4px; }
+  .d s { text-decoration: none; color: #7a7266; font-size: 11.5px; margin-left: 5px; }
 
-  #maph { font-family: Georgia, serif; font-size: 20px; line-height: 22px; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; align-items: baseline; margin-top: 2px; }
-  #maph span { font-family: Bahnschrift, sans-serif; font-size: 12.5px; color: var(--red); letter-spacing: .5px; }
-  #tl { display: flex; gap: 8px; margin-top: 3px; }
-  #tl h5 { font-family: Georgia, serif; font-size: 17px; line-height: 19px; color: var(--navy); width: 62px; flex: none; padding-top: 2px; }
-  #tl ul { list-style: none; border-left: 2px dotted var(--red); padding-left: 8px; }
-  #tl li { font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 15px; line-height: 15.5px; white-space: nowrap; }
-  #tl li b { color: var(--red); display: inline-block; width: 42px; }
-  #dc { margin-top: 3px; border: 2px solid var(--red); background: #fbecea; padding: 2px 8px 3px; }
-  #dc h5 { font-size: 16px; line-height: 19px; color: var(--red); letter-spacing: .6px; display: flex; justify-content: space-between; align-items: baseline; }
-  #dc h5 span { font-size: 12.5px; }
-  #dc div { font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 14.5px; line-height: 17px; white-space: nowrap; }
+  #mapbox { position: relative; }
+  #maplab { display: flex; justify-content: space-between; font-family: Georgia, serif; font-size: 14px; line-height: 16px; font-weight: 700; color: var(--navy); margin-bottom: 1px; }
+  #maplab span { font-family: Bahnschrift, sans-serif; font-size: 11px; color: var(--red); letter-spacing: .4px; }
+  .card .art .tag { position: absolute; right: 2px; top: 2px; font-size: 10.5px; line-height: 13px; padding: 0 4px; }
+  #dc { margin-top: 3px; border: 2px solid var(--red); background: #fbecea; padding: 2px 7px 3px; }
+  #dc h5 { font-size: 13px; line-height: 16px; color: var(--red); letter-spacing: .5px; display: flex; justify-content: space-between; align-items: baseline; }
+  #dc h5 span { font-size: 11.5px; color: var(--ink); letter-spacing: 0; font-weight: 600; }
+  #dc div { font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 14px; line-height: 16.5px; white-space: nowrap; }
   #dc div b { color: var(--red); margin-right: 5px; }
-  #foot { left: 0; top: 1004px; width: 1024px; height: 20px; background: var(--navy); color: #dfe6ee; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; letter-spacing: .4px; }
+  #how { margin-top: 3px; font-family: 'Bahnschrift SemiCondensed', Bahnschrift, sans-serif; font-size: 12px; line-height: 15px; color: var(--muted); }
+  #how .tag { font-size: 10.5px; padding: 0 4px; margin-right: 3px; }
+  #foot { left: 0; top: 1007px; width: 1024px; height: 17px; background: var(--navy); color: #dfe6ee; font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; letter-spacing: .4px; }
 </style>
 </head>
 <body>
-<div id="mast" class="abs">
-  <div id="logo" class="abs">World<br>Dispatch</div>
-  <div id="date" class="abs">Sunday 29 November 2026</div>
-</div>
-<div id="topbar" class="abs"></div>
+<div id="strip" class="abs"><span>THE WORLD IN ONE DAY</span><span id="count"></span></div>
+<div id="date" class="abs">Sunday 29 November 2026</div>
+<div id="sub" class="abs"></div>
+<div id="nums" class="abs"></div>
+<div id="utc" class="abs"></div>
 <div id="leads"></div>
-<div id="stats" class="abs"></div>
-<div id="alsohead" class="abs"><h4>Also on Sunday</h4><span id="alsocount"></span></div>
+<div id="alsohead" class="abs"><h4>Also on Sunday 29 November</h4><span id="alsocount"></span></div>
 <div id="chips" class="abs"></div>
 <div id="c1" class="abs col" style="left:16px"></div>
 <div id="c2" class="abs col" style="left:350px"></div>
 <div id="c3" class="abs col" style="left:684px"></div>
-<div id="foot" class="abs"><span id="srcs"></span><span>OFFICIAL on record · CLAIM one side · REPORT media · RESULT count</span></div>
+<div id="foot" class="abs"><span>Scenes are drawn illustrations, not photographs · times ≈ UTC</span><span>Every story names its source</span></div>
 
 <script>
 const R = { NA: ['N. America', 'na'], LA: ['Latin America', 'la'], EU: ['Europe', 'eu'], RU: ['Russia–Ukraine', 'ru'], ME: ['Middle East', 'me'],
@@ -292,67 +294,64 @@ const ART = {
 };
 
 // ---------- stories: every one happened, or was first reported, on Sunday 29 November 2026 ----------
-const TOPBAR = ['Right wins Spain majority', 'Swiss ease arms exports', 'Houthis vow to hit Jeddah'];
+// Each story: region, place, field, how sure (tag), a picture label, a full-sentence headline, one line of detail, and its source.
+const SUB = 'Spain’s right wins a majority · Swiss voters ease arms exports · Ebola deaths in Congo pass 6,000';
 const LEADS = [
-  { n: '01', art: 'spain', r: 'EU', at: [-3.7, 40.4], dx: -5, place: 'Madrid, Spain', tag: 'RESULT', lab: 'PP + VOX: 184 SEATS', lp: 'bl', h: 'Spain swings right',
-    p: 'PP 132 and Vox 52 pass the 176 needed; Sánchez concedes to Feijóo.' },
-  { n: '02', art: 'swiss', r: 'EU', at: [7.45, 46.95], dy: -7, dx: 3, place: 'Bern, Switzerland', tag: 'RESULT', lab: 'ARMS EXPORTS: 54.3% YES', lp: 'bl', h: 'Swiss ease arms sales',
-    p: 'Voters loosen export rules; a VAT rise for pensions fails with 44.8%.' },
-  { n: '03', art: 'riyadh', r: 'ME', at: [46.7, 24.7], dx: 7, dy: 3, place: 'Riyadh / Red Sea', tag: 'OFFICIAL', lab: '3 MISSILES DOWNED', lp: 'bl', h: 'Houthis warn Jeddah',
-    p: 'Saudis down 3 cruise missiles and a drone; Pakistan to send troops.' },
+  { n: '01', art: 'spain', r: 'EU', f: 'Election', at: [-3.7, 40.4], dx: -5, place: 'Madrid', tag: 'OFFICIAL', lab: 'PP + VOX: 184 SEATS', lp: 'bl',
+    h: 'Spain’s PP and Vox win a 184-seat majority', p: 'PP 132, Vox 52; 176 needed. Sánchez concedes; turnout 79.5%, highest since 1982.', src: 'Interior Ministry count · El País · Euronews' },
+  { n: '02', art: 'swiss', r: 'EU', f: 'Referendum', at: [7.45, 46.95], dy: -7, dx: 3, place: 'Bern', tag: 'OFFICIAL', lab: 'ARMS EXPORTS: 54.3% YES', lp: 'bl',
+    h: 'Swiss voters ease arms exports, 54.3% yes', p: 'A VAT rise for the 13th pension fails with 44.8%; loud fireworks banned, 59.8%.', src: 'Federal Chancellery · Swissinfo' },
+  { n: '03', art: 'riyadh', r: 'ME', f: 'War', at: [46.7, 24.7], dx: 7, dy: 3, place: 'Riyadh · Red Sea', tag: 'CLAIM', lab: '3 MISSILES DOWNED', lp: 'bl',
+    h: 'Houthis vow to hit Jeddah; Saudis down 3 missiles', p: 'Retaliation threat over Ras Isa strikes; Pakistan says it will send troops.', src: 'Saudi coalition · Houthi media · CNBC · UPI' },
 ];
 const CARDS = [
-  { n: '04', art: 'israel', r: 'ME', at: [35.2, 31.8], dx: -7, place: 'Jerusalem', tag: 'OFFICIAL', lab: 'TALKS HALTED', h: 'No unity deal', p: 'Netanyahu–Eisenkot rotation talks stall after 2 hours.' },
-  { n: '05', art: 'zap', r: 'RU', at: [35.1, 47.8], dy: -7, dx: 3, place: 'Ukraine', tag: 'OFFICIAL', lab: '3 KILLED', h: '140 drones hit Ukraine', p: 'Odesa tower set ablaze; a mother killed in Zaporizhzhia.' },
-  { n: '06', art: 'myanmar', r: 'SE', at: [93.2, 20.6], place: 'Myanmar', tag: 'REPORT', lab: 'AIR STRIKES', h: 'Myanmar toll near 50', p: 'Strikes hit a wedding in Shan and Mrauk-U in Rakhine.' },
-  { n: '07', art: 'taiwan', r: 'EA', at: [116.4, 39.9], place: 'Beijing', tag: 'OFFICIAL', lab: 'UNSTOPPABLE', h: 'China on Taiwan vote', p: 'After DPP gains, says “reunification” cannot be stopped.' },
-  { n: '08', art: 'bangla', r: 'SA', at: [90.3, 23.2], place: 'Shariatpur', tag: 'REPORT', lab: '2 KILLED', h: 'Bangladesh clashes', p: 'Lockdown day 1 turns violent; Hasina vows 16 Dec return.' },
-  { n: '09', art: 'ecuador', r: 'LA', at: [-78.5, -0.2], place: 'Quito, Ecuador', tag: 'LIVE', lab: 'TURNOUT 80%+', h: 'Ecuador local polls', p: 'Quito’s Muñoz leads early count; floods move 34 sites.' },
-  { n: '10', art: 'ebola', r: 'AF', at: [23.6, -2.9], place: 'DR Congo', tag: 'OFFICIAL', lab: 'NO VACCINE', h: 'Ebola toll tops 6,000', p: 'Bundibugyo strain; 12,052 cases confirmed by 24 Nov.' },
-  { n: '11', art: 'crash', r: 'SA', at: [85.5, 23.6], place: 'Jharkhand, India', tag: 'OFFICIAL', lab: '13 KILLED', h: 'Pilgrims die in crash', p: 'SUV taking pilgrims to Rajrappa hits a vehicle on NH-33.' },
-  { n: '12', art: 'tennis', r: 'EU', at: [11.3, 44.5], dx: 9, dy: -2, place: 'Bologna, Italy', tag: 'RESULT', lab: 'ITALY 2-1', h: 'Italy keep Davis Cup', p: '4th title in a row as Musetti and Vavassori win the doubles.' },
+  { n: '04', art: 'israel', r: 'ME', f: 'Politics', at: [35.2, 31.8], dx: -7, place: 'Jerusalem', tag: 'CONFIRMED', lab: 'TALKS HALTED', h: 'Netanyahu–Eisenkot unity talks end with no deal', p: '2-hour meeting on a PM rotation', src: 'Bloomberg · The National' },
+  { n: '05', art: 'zap', r: 'RU', f: 'War', at: [35.1, 47.8], dy: -7, dx: 3, place: 'Ukraine', tag: 'OFFICIAL', lab: '3 KILLED', h: 'Russia fires 140 drones; 3 killed in Ukraine', p: 'Odesa tower block set ablaze', src: 'Ukrainian air force · Al Jazeera' },
+  { n: '06', art: 'myanmar', r: 'SE', f: 'War', at: [93.2, 20.6], place: 'Myanmar', tag: 'REPORTED', lab: 'AIR STRIKES', h: 'Toll from weekend air strikes nears 50', p: 'A wedding in Shan, a town in Rakhine', src: 'AFP · Al Jazeera' },
+  { n: '07', art: 'taiwan', r: 'EA', f: 'Diplomacy', at: [116.4, 39.9], place: 'Beijing', tag: 'OFFICIAL', lab: 'UNSTOPPABLE', h: 'China: Taiwan vote can’t stop “reunification”', p: 'Reply to the DPP’s local poll gains', src: 'Taiwan Affairs Office · Reuters' },
+  { n: '08', art: 'bangla', r: 'SA', f: 'Unrest', at: [90.3, 23.2], place: 'Shariatpur', tag: 'CONFIRMED', lab: '2 KILLED', h: 'Bangladesh lockdown turns deadly: 2 killed', p: 'Clashes by the Padma Bridge', src: 'TBS News · Outlook' },
+  { n: '09', art: 'ecuador', r: 'LA', f: 'Election', at: [-78.5, -0.2], place: 'Quito', tag: 'OFFICIAL', lab: 'TURNOUT 80%+', h: 'Ecuador elects mayors; turnout above 80%', p: 'Quito’s Muñoz leads early count', src: 'CNE · Primicias · Vistazo' },
+  { n: '10', art: 'ebola', r: 'AF', f: 'Health', at: [23.6, -2.9], place: 'DR Congo', tag: 'OFFICIAL', lab: '6,000+ DEAD', h: 'Ebola deaths in DR Congo pass 6,000', p: 'Bundibugyo strain has no vaccine', src: 'Government data · TimesLIVE' },
+  { n: '11', art: 'crash', r: 'SA', f: 'Accident', at: [85.5, 23.6], place: 'Jharkhand', tag: 'OFFICIAL', lab: '13 KILLED', h: 'SUV crash kills 13 temple pilgrims in India', p: 'All from one village in Bihar', src: 'Ramgarh police · AIR News' },
+  { n: '12', art: 'tennis', r: 'EU', f: 'Sport', at: [11.3, 44.5], dx: 9, dy: -2, place: 'Bologna', tag: 'CONFIRMED', lab: 'ITALY 2-1', h: 'Italy beat Spain 2-1 to keep the Davis Cup', p: '4th title in a row, won in the doubles', src: 'Davis Cup · ITF' },
 ];
-const STATS = [
-  ['1,017', 'drones Russia says it<br>downed overnight'],
-  ['79.5%', 'Spain’s turnout, the<br>highest since 1982'],
-  ['2,675', 'US flight delays as storms<br>hit Thanksgiving return'],
-  ['243', 'NZ’s lead over India at<br>stumps, Christchurch'],
+const NUMS = [
+  ['184', 'PP + Vox seats of 350'], ['54.3%', 'Swiss yes to arms exports'], ['6,000+', 'Ebola deaths, DR Congo'],
+  ['140', 'drones fired at Ukraine'], ['2,675', 'US flights delayed by storms'], ['13', 'pilgrims killed in Jharkhand'],
 ];
+const UTC = [['08:00', 'Spain polls open'], ['11:00', 'Swiss polls close'], ['13:00', 'OPEC+ meets'], ['15:47', 'Cygnus XL lifts off'], ['≈17:00', 'Sri Lanka A win'], ['19:00', 'Spain count starts']];
+// region, place, text, source, field
 const D = [
-  ['NA', 'Cygnus XL', 'cargo ship lifts off for the ISS'],
-  ['NA', 'NFL:', 'Texans beat Ravens 26-23 in OT'],
-  ['NA', 'Beach Boys’', 'Mike Love dies at 85'],
-  ['LA', 'Rugby 7s:', 'Fiji beat Argentina 21-14 in Dubai'],
-  ['LA', 'Bukele', 'tells Haiti gangs to free 4 Salvadorans'],
-  ['LA', 'Mexico City:', 'Zapatista caravan for the missing'],
-  ['EU', 'Swiss', 'also vote 59.8% to ban loud fireworks'],
-  ['EU', 'Albania:', '2nd day of clashes, 20 detained'],
-  ['EU', 'F1:', 'Antonelli wins the Qatar GP'],
-  ['EU', 'MotoGP:', 'Márquez 2nd in his last race'],
-  ['EU', 'Football:', 'Arsenal 2-2 Man City, stay top'],
-  ['RU', 'Zelensky:', 'open to ceasefire on front line'],
-  ['ME', 'Israel:', 'court pauses Netanyahu trial a week'],
-  ['ME', 'OPEC+', 'holds early-2027 output steady'],
-  ['AF', 'Sudan:', 'drones kill 14 in West Kordofan'],
-  ['AF', 'Guinea:', 'first regional council vote'],
-  ['AF', 'Ghana:', 'banks told to block fraud after hacks'],
-  ['SA', 'Delhi:', 'air quality “very poor”, AQI 329'],
-  ['SA', 'PIA', 'plans 50-jet order, Pakistan’s largest'],
-  ['SA', 'Cricket:', 'Sri Lanka A win Rising Stars final'],
-  ['EA', 'Japan Cup:', 'Ombudsman wins his final race'],
-  ['EA', 'Seoul’s Lee:', 'Kim–Xi summit “hard to predict”'],
-  ['SE', 'Java:', 'landslide toll rises to 5'],
-  ['OC', 'NZ:', 'Luxon meets Opportunity’s Wong'],
-  ['OC', 'Queensland:', '4 teens die as car hits substation'],
-  ['OC', 'Supercars:', 'Feeney wins first title, Adelaide'],
-  ['OC', 'Golf:', 'von Dellingshausen wins Aus PGA'],
+  ['NA', 'Florida', 'Cygnus XL cargo ship lifts off for ISS', 'NASA', 'Space'],
+  ['NA', 'Houston', 'Texans beat Ravens 26-23 in overtime', 'NFL', 'Sport'],
+  ['NA', 'US', 'storms delay 2,675 flights after Thanksgiving', 'NPR', 'Weather'],
+  ['LA', 'Dubai 7s', 'Fiji beat Argentina 21-14 in final', 'The National', 'Sport'],
+  ['LA', 'El Salvador', 'Bukele warns Haiti’s gangs', 'Urgent', 'Security'],
+  ['LA', 'Mexico City', 'Zapatista caravan for the missing', 'Heraldo', 'Protest'],
+  ['EU', 'Qatar F1', 'Antonelli wins, Russell 2nd', 'The Race', 'Sport'],
+  ['EU', 'Valencia', 'Márquez 2nd in his last MotoGP race', 'Autosport', 'Sport'],
+  ['EU', 'London', 'Arsenal 2-2 Man City; Arsenal stay top', 'ESPN', 'Sport'],
+  ['EU', 'Tirana', '2nd day of clashes, 20 detained', 'Euronews', 'Protest'],
+  ['RU', 'Kyiv', 'Zelensky open to front-line ceasefire', 'Al Jazeera', 'War'],
+  ['ME', 'Tel Aviv', 'Netanyahu trial paused for a week', 'JTA', 'Courts'],
+  ['ME', 'OPEC+', 'holds early-2027 output targets', 'Reuters', 'Energy'],
+  ['AF', 'Sudan', 'drones kill 14 in West Kordofan', 'New Arab', 'War'],
+  ['AF', 'Guinea', 'first regional council vote', 'Rio Times', 'Election'],
+  ['SA', 'Delhi', 'air “very poor”, AQI 329', 'The Week', 'Environment'],
+  ['SA', 'Pakistan', 'PIA plans 50-jet order, its largest', 'Dawn', 'Business'],
+  ['SA', 'Doha', 'Sri Lanka A win Rising Stars final', 'Dawn', 'Sport'],
+  ['EA', 'Tokyo', 'Ombudsman wins the Japan Cup', 'JRA', 'Sport'],
+  ['EA', 'Seoul', 'Lee: Kim–Xi summit “hard to predict”', 'Reuters', 'Diplomacy'],
+  ['SE', 'Java', 'landslide toll rises to 5', 'BNPB', 'Disaster'],
+  ['OC', 'Wellington', 'Luxon meets kingmaker Wong', 'Bloomberg', 'Politics'],
+  ['OC', 'Queensland', '4 teens die as car hits substation', 'Police', 'Accident'],
+  ['OC', 'Christchurch', 'NZ 243 ahead of India at stumps', 'Cricket World', 'Sport'],
 ];
-const TIMELINE = [['08:00', 'Spain’s polls open'], ['11:00', 'Swiss polls close'], ['15:47', 'Cygnus XL lifts off'], ['19:00', 'Spain’s count begins']];
 const DATECHECK = [
-  ['SAT 28', 'Taiwan & Victoria votes · Honduras bus crash'],
-  ['SAT 28', 'Libertadores final · LA quake · Myanmar raids'],
+  ['SAT 28', 'Taiwan & Victoria votes · LA quake'],
+  ['SAT 28', 'Honduras bus crash · Libertadores final'],
+  ['MON 30', 'Duterte’s ICC trial opens (to come)'],
 ];
-const SOURCES = 'AL JAZEERA · EURONEWS · SWISSINFO · DAWN · ABC · CNBC · PRIMICIAS';
 
 // land outlines as [lon, lat] rings, drawn equirectangular
 const LAND = [
@@ -370,46 +369,52 @@ const LAND = [
 ];
 
 // ---------- build ----------
-document.getElementById('topbar').innerHTML = TOPBAR.map(t => `<span>${t}</span>`).join('');
-document.getElementById('srcs').textContent = SOURCES;
-const leads = document.getElementById('leads');
+const all = [...LEADS, ...CARDS];
+const total = all.length + D.length;
+const counts = {}; [...all.map(s => s.r), ...D.map(d => d[0])].forEach(k => counts[k] = (counts[k] || 0) + 1);
+const fields = new Set([...all.map(s => s.f), ...D.map(d => d[4])]).size;
+const $ = id => document.getElementById(id);
+$('count').innerHTML = `<b>${total} STORIES</b> · ${Object.keys(counts).length} REGIONS · ${fields} FIELDS · ALL HAPPENED OR FIRST REPORTED ON <b>SUN 29 NOV 2026</b>`;
+$('sub').textContent = SUB;
+$('nums').innerHTML = NUMS.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('utc').innerHTML = `<em>SUNDAY IN UTC</em>` + UTC.map(([t, s]) => `<span><b>${t}</b>${s}</span>`).join('');
+
+const leads = $('leads');
+const meta = s => `<div class="meta"><span>${s.place} · ${s.f}</span><span class="tag t-${s.tag}">${s.tag}</span></div>`;
 LEADS.forEach((s, i) => {
   const el = document.createElement('div'); el.className = 'abs lead'; el.style.left = (16 + i * 334) + 'px';
   el.innerHTML = `<div class="art">${ART[s.art]}<span class="num">${s.n}</span><span class="lab ${s.lp}">${s.lab}</span></div>
-    <div class="meta"><span>${s.place}</span><span class="tag t-${s.tag}">${s.tag}</span></div><h2>${s.h}</h2><p>${s.p}</p>`;
+    ${meta(s)}<h2>${s.h}</h2><p>${s.p}</p><div class="src">${s.src}</div>`;
   leads.appendChild(el);
 });
 CARDS.forEach((s, i) => {
   const el = document.createElement('div'); el.className = 'abs card';
-  el.style.left = (16 + (i % 3) * 334) + 'px'; el.style.top = (344 + Math.floor(i / 3) * 82) + 'px';
-  el.innerHTML = `<div class="art">${ART[s.art]}<span class="num">${s.n}</span><span class="lab">${s.lab}</span></div>
-    <div class="meta"><span>${s.place}</span><span class="tag t-${s.tag}">${s.tag}</span></div><h3>${s.h}</h3><p>${s.p}</p>`;
+  el.style.left = (16 + (i % 3) * 334) + 'px'; el.style.top = (456 + Math.floor(i / 3) * 94) + 'px';
+  el.innerHTML = `<div class="art">${ART[s.art]}<span class="num">${s.n}</span><span class="tag t-${s.tag}">${s.tag}</span><span class="lab">${s.lab}</span></div>
+    <div class="meta"><span>${s.place} · ${s.f}</span></div><h3>${s.h}</h3><p>${s.p}</p><div class="src">${s.src}</div>`;
   leads.appendChild(el);
 });
-[340, 422, 504].forEach(y => { const h = document.createElement('div'); h.className = 'hr'; h.style.top = y + 'px'; leads.appendChild(h); });
-document.getElementById('stats').innerHTML = STATS.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+[452, 547, 641].forEach(y => { const h = document.createElement('div'); h.className = 'hr'; h.style.top = y + 'px'; leads.appendChild(h); });
 
-const all = [...LEADS, ...CARDS];
-const counts = {}; [...all.map(s => s.r), ...D.map(d => d[0])].forEach(k => counts[k] = (counts[k] || 0) + 1);
-document.getElementById('chips').innerHTML = Object.keys(R).map(k => `<span style="background:var(--${R[k][1]})">${R[k][0].toUpperCase()} ${counts[k] || 0}</span>`).join('');
-document.getElementById('alsocount').textContent = `${D.length} MORE DISPATCHES  /  ${all.length + D.length} STORIES  /  10 REGIONS`;
+$('chips').innerHTML = Object.keys(R).map(k => `<span style="background:var(--${R[k][1]})">${R[k][0].toUpperCase()} ${counts[k] || 0}</span>`).join('');
+$('alsocount').textContent = `${D.length} more stories, each with its source`;
 const order = Object.keys(R); const DS = [...D].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-const row = (d, i) => `<div class="d"><i style="background:var(--${R[d[0]][1]})">${i + 13}</i><b>${d[1]}</b>${d[2]}</div>`;
-const split = [6, 17];
+const row = (d, i) => `<div class="d"><i style="background:var(--${R[d[0]][1]})">${i + 13}</i><b>${d[1]}</b>${d[2]}<s>${d[3]}</s></div>`;
+const half = Math.ceil(DS.length / 2);
 
-const MW = 324, MH = 140, px = ([lo, la]) => [((lo + 180) / 360 * MW).toFixed(1), ((80 - la) / 135 * MH).toFixed(1)];
-const map = `<div id="maph">Story locator <span>PINS = STORIES 01–12</span></div>
-  <svg width="${MW}" height="${MH}" style="display:block;margin-top:2px;background:#24476a;border:1.5px solid var(--navy)">
+const MW = 324, MH = 80, px = ([lo, la]) => [((lo + 180) / 360 * MW).toFixed(1), ((72 - la) / 122 * MH).toFixed(1)];
+const map = `<div id="mapbox"><div id="maplab">Where it happened <span>PINS = PICTURES 1–12</span></div><svg width="${MW}" height="${MH}" style="display:block;background:#24476a;border:1.5px solid var(--navy)">
   ${LAND.map(r => `<polygon points="${r.map(p => px(p).join(',')).join(' ')}" fill="#e9dfc8" stroke="#c9b994" stroke-width=".8" stroke-linejoin="round"/>`).join('')}
-  ${all.map(s => { let [x, y] = px(s.at); x = (+x + (s.dx || 0)); y = +y + (s.dy || 0); x = Math.min(x, MW - 10).toFixed(1); y = Math.min(+y, MH - 10).toFixed(1);
-    return `<circle cx="${x}" cy="${y}" r="7" fill="#b0262d" stroke="#fff" stroke-width="1.3"/><text x="${x}" y="${(+y + 3.4).toFixed(1)}" text-anchor="middle" font-size="9" fill="#fff">${+s.n}</text>`; }).join('')}
-  </svg>`;
-const tl = `<div id="tl"><h5>The day in UTC</h5><ul>${TIMELINE.map(([t, s]) => `<li><b>${t}</b>${s}</li>`).join('')}</ul></div>`;
-const dc = `<div id="dc"><h5>DATE CHECK <span>LEFT OUT AS SATURDAY NEWS</span></h5>${DATECHECK.map(([d, s]) => `<div><b>${d}</b>${s}</div>`).join('')}
-  <div><b>SUN 29</b>all ${all.length + D.length} stories on this page</div></div>`;
-document.getElementById('c1').innerHTML = DS.slice(0, split[0]).map((d, i) => row(d, i)).join('') + map;
-document.getElementById('c2').innerHTML = DS.slice(split[0], split[1]).map((d, i) => row(d, i + split[0])).join('') + tl;
-document.getElementById('c3').innerHTML = DS.slice(split[1]).map((d, i) => row(d, i + split[1])).join('') + dc;
+  ${all.map(s => { let [x, y] = px(s.at); x = (+x + (s.dx || 0) * .8); y = +y + (s.dy || 0) * .7; x = Math.min(x, MW - 8).toFixed(1); y = Math.min(Math.max(+y, 8), MH - 8).toFixed(1);
+    return `<circle cx="${x}" cy="${y}" r="6" fill="#b0262d" stroke="#fff" stroke-width="1.1"/><text x="${x}" y="${(+y + 3).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">${+s.n}</text>`; }).join('')}
+  </svg></div>`;
+const dc = `<div id="dc"><h5>DATE CHECK <span>left out as other days’ news</span></h5>${DATECHECK.map(([d, s]) => `<div><b>${d}</b>${s}</div>`).join('')}
+  <div><b>SUN 29</b>all ${total} stories on this page</div></div>`;
+const how = `<div id="how"><span class="tag t-OFFICIAL">OFFICIAL</span>authority’s own record <span class="tag t-CONFIRMED">CONFIRMED</span>2+ outlets<br>
+  <span class="tag t-REPORTED">REPORTED</span>one outlet <span class="tag t-CLAIM">CLAIM</span>one side’s word, unverified</div>`;
+$('c1').innerHTML = DS.slice(0, half).map((d, i) => row(d, i)).join('');
+$('c2').innerHTML = DS.slice(half).map((d, i) => row(d, i + half)).join('');
+$('c3').innerHTML = map + dc + how;
 </script>
 </body>
 </html>
